@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import type { Shop } from "../types";
 
 type ShopCardProps = {
     shop: Shop;
+    index: number;
     onDelete: (id: number) => void;
     onUpdate: (id: number, payload: { name: string; address: string }) => void;
 };
@@ -12,6 +14,7 @@ const ShopCard: React.FC<ShopCardProps> = ({
                                                onDelete,
                                                onUpdate
                                            }) => {
+    const navigate = useNavigate();
     const [isEditing, setIsEditing] = useState<boolean>(false);
     const [draftName, setDraftName] = useState<string>(shop.name);
     const [draftAddress, setDraftAddress] = useState<string>(shop.address);
@@ -21,6 +24,13 @@ const ShopCard: React.FC<ShopCardProps> = ({
         setDraftName(shop.name);
         setDraftAddress(shop.address);
     }, [shop.name, shop.address]);
+
+    const handleOpenDetails = () => {
+        if (isEditing) {
+            return;
+        }
+        navigate(`/shops/${shop.id}`);
+    };
 
     const handleEditClick = () => {
         setIsEditing(true);
@@ -56,7 +66,11 @@ const ShopCard: React.FC<ShopCardProps> = ({
 
     return (
         <li className="shop-item">
-            <div className="shop-main">
+            <div
+                className="shop-main"
+                onClick={handleOpenDetails}
+                style={{ cursor: isEditing ? "default" : "pointer" }}
+            >
                 <div className="shop-info">
                     {isEditing ? (
                         <div className="shop-edit-fields">

@@ -54,7 +54,8 @@ body {
 }
 
 .form-section,
-.list-section {
+.list-section,
+.detail-section {
     margin-bottom: 20px;
 }
 
@@ -88,10 +89,26 @@ body {
     }
 }
 
+.form-grid-tea {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+@media (min-width: 640px) {
+    .form-grid-tea {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .field {
     display: flex;
     flex-direction: column;
     gap: 4px;
+}
+
+.field-full {
+    grid-column: 1 / -1;
 }
 
 .label {
@@ -116,6 +133,15 @@ body {
 
 .input::placeholder {
     color: #9ca3af;
+}
+
+.textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.select {
+    appearance: none;
 }
 
 .actions {
@@ -163,7 +189,10 @@ body {
     color: #6b7280;
 }
 
-.shop-list {
+/* Список и карточки магазинов и чая */
+
+.shop-list,
+.tea-list {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -172,7 +201,8 @@ body {
     gap: 10px;
 }
 
-.shop-item {
+.shop-item,
+.tea-item {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -183,13 +213,15 @@ body {
     background-color: #f9fafb;
 }
 
-.shop-main {
+.shop-main,
+.tea-main {
     display: flex;
     align-items: flex-start;
     gap: 10px;
 }
 
-.shop-badge {
+.shop-badge,
+.tea-badge {
     min-width: 26px;
     height: 26px;
     border-radius: 999px;
@@ -202,13 +234,15 @@ body {
     justify-content: center;
 }
 
-.shop-info {
+.shop-info,
+.tea-info {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.shop-name {
+.shop-name,
+.tea-name {
     font-size: 15px;
     font-weight: 600;
 }
@@ -218,28 +252,57 @@ body {
     color: #6b7280;
 }
 
-.shop-edit-fields {
+.tea-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.tea-sort {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.tea-price {
+    font-weight: 600;
+}
+
+.tea-description {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.shop-edit-fields,
+.tea-edit-fields {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.shop-error {
+.shop-error,
+.tea-error {
     margin-top: 2px;
 }
 
-.shop-actions {
+.shop-actions,
+.tea-actions {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
 @media (min-width: 640px) {
-    .shop-actions {
+    .shop-actions,
+    .tea-actions {
         flex-direction: column;
         align-items: flex-end;
     }
 }
+
+/* Кнопка смены темы */
 
 .theme-toggle {
     border-radius: 999px;
@@ -295,7 +358,7 @@ body {
     box-shadow: none;
 }
 
-/* Кнопки действий в карточке магазина */
+/* Кнопки действий в карточках */
 
 .secondary-button,
 .ghost-button,
@@ -336,6 +399,48 @@ body {
     color: #b91c1c;
 }
 
+/* Страница магазина (детали) */
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.detail-title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.detail-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.detail-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.link-button {
+    border: none;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 500;
+    background: none;
+    color: #16a34a;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.link-button:hover {
+    text-decoration: underline;
+}
+
 /* Светлая и тёмная темы */
 
 body.theme-light {
@@ -357,7 +462,9 @@ body.theme-dark .card {
 body.theme-dark .subtitle,
 body.theme-dark .shop-address,
 body.theme-dark .empty-state,
-body.theme-dark .label {
+body.theme-dark .label,
+body.theme-dark .tea-description,
+body.theme-dark .detail-subtitle {
     color: #9ca3af;
 }
 
@@ -371,7 +478,8 @@ body.theme-dark .input::placeholder {
     color: #6b7280;
 }
 
-body.theme-dark .shop-item {
+body.theme-dark .shop-item,
+body.theme-dark .tea-item {
     background-color: #020617;
     border-color: #1f2937;
 }
@@ -405,4 +513,13 @@ body.theme-dark .danger-ghost-button {
 
 body.theme-dark .danger-button {
     background: linear-gradient(135deg, #ef4444, #7f1d1d);
+}
+
+body.theme-dark .tea-sort {
+    background-color: #111827;
+    color: #e5e7eb;
+}
+
+body.theme-dark .link-button {
+    color: #4ade80;
 }
