@@ -8,8 +8,8 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
     line-height: 1.5;
-    color: #111827;
-    background-color: #f3f4f6;
+    color: #3b1f1f;
+    background-color: #f6ecdd;
 }
 
 body {
@@ -50,7 +50,7 @@ body {
 .subtitle {
     margin: 0;
     font-size: 14px;
-    color: #6b7280;
+    color: #8c4a3b;
 }
 
 .form-section,
@@ -60,10 +60,11 @@ body {
 }
 
 .card {
-    background-color: #ffffff;
+    background-color: #fff7e7;
     border-radius: 12px;
     padding: 20px 18px 18px;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 25px rgba(107, 46, 35, 0.18);
+    border: 1px solid #f0cf9b;
 }
 
 .section-title {
@@ -114,25 +115,29 @@ body {
 .label {
     font-size: 13px;
     font-weight: 500;
-    color: #4b5563;
+    color: #8c4a3b;
 }
 
 .input {
     border-radius: 8px;
-    border: 1px solid #d1d5db;
+    border: 1px solid #f0cf9b;
     padding: 8px 10px;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    background-color: #fffaf2;
+    color: #3b1f1f;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .input:focus {
-    border-color: #22c55e;
-    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+    border-color: #e63946;
+    box-shadow: 0 0 0 2px rgba(230, 57, 70, 0.3);
+    background-color: #fffdf7;
 }
 
 .input::placeholder {
-    color: #9ca3af;
+    color: #c58d6a;
 }
 
 .textarea {
@@ -155,15 +160,15 @@ body {
     padding: 8px 18px;
     font-size: 14px;
     font-weight: 600;
-    background: linear-gradient(135deg, #22c55e, #15803d);
-    color: #ffffff;
+    background: linear-gradient(135deg, #e63946, #a62424);
+    color: #fff8e7;
     cursor: pointer;
     transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
 }
 
 .primary-button:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 6px 15px rgba(22, 163, 74, 0.35);
+    box-shadow: 0 6px 15px rgba(166, 36, 36, 0.45);
 }
 
 .primary-button:active:not(:disabled) {
@@ -186,10 +191,8 @@ body {
 .empty-state {
     margin: 4px 0 0;
     font-size: 14px;
-    color: #6b7280;
+    color: #9b6b52;
 }
-
-/* Список и карточки магазинов и чая */
 
 .shop-list,
 .tea-list {
@@ -209,8 +212,8 @@ body {
     gap: 10px;
     padding: 10px 12px;
     border-radius: 10px;
-    border: 1px solid #e5e7eb;
-    background-color: #f9fafb;
+    border: 1px solid #f0cf9b;
+    background-color: #fffaf2;
 }
 
 .shop-main,
@@ -218,20 +221,6 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-}
-
-.shop-badge,
-.tea-badge {
-    min-width: 26px;
-    height: 26px;
-    border-radius: 999px;
-    background-color: #22c55e;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .shop-info,
@@ -249,7 +238,7 @@ body {
 
 .shop-address {
     font-size: 13px;
-    color: #6b7280;
+    color: #9b6b52;
 }
 
 .tea-meta {
@@ -262,8 +251,8 @@ body {
 .tea-sort {
     padding: 2px 8px;
     border-radius: 999px;
-    background-color: #e5e7eb;
-    color: #374151;
+    background-color: #fef3c7;
+    color: #92400e;
 }
 
 .tea-price {
@@ -272,7 +261,7 @@ body {
 
 .tea-description {
     font-size: 13px;
-    color: #6b7280;
+    color: #9b6b52;
 }
 
 .shop-edit-fields,
@@ -294,22 +283,6 @@ body {
     gap: 6px;
 }
 
-.tea-filter-row {
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.tea-filter-label {
-    font-size: 13px;
-    color: #4b5563;
-}
-
-.tea-filter-select {
-    min-width: 160px;
-}
-
 @media (min-width: 640px) {
     .shop-actions,
     .tea-actions {
@@ -318,24 +291,24 @@ body {
     }
 }
 
-/* Кнопка смены темы */
-
 .theme-toggle {
     border-radius: 999px;
-    border: 1px solid #d1d5db;
-    padding: 6px 14px;
+    border: 1px solid #f0cf9b;
+    padding: 6px 10px;
     font-size: 13px;
     font-weight: 500;
-    background-color: #ffffff;
+    background-color: #fff7e7;
     cursor: pointer;
     transition: background-color 0.15s ease, transform 0.1s ease,
     box-shadow 0.1s ease, border-color 0.15s ease;
-    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .theme-toggle:hover {
-    background-color: #f3f4f6;
-    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.15);
+    background-color: #ffe9c7;
+    box-shadow: 0 3px 8px rgba(107, 46, 35, 0.25);
     transform: translateY(-0.5px);
 }
 
@@ -343,8 +316,6 @@ body {
     transform: translateY(0);
     box-shadow: none;
 }
-
-/* Кнопка удаления всех магазинов */
 
 .list-actions {
     margin-top: 12px;
@@ -358,23 +329,21 @@ body {
     padding: 8px 18px;
     font-size: 14px;
     font-weight: 600;
-    background: linear-gradient(135deg, #ef4444, #b91c1c);
-    color: #ffffff;
+    background: linear-gradient(135deg, #b91c1c, #7f1221);
+    color: #fff8e7;
     cursor: pointer;
     transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
 }
 
 .danger-button:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 15px rgba(185, 28, 28, 0.35);
+    box-shadow: 0 6px 15px rgba(127, 18, 33, 0.5);
 }
 
 .danger-button:active {
     transform: translateY(0);
     box-shadow: none;
 }
-
-/* Кнопки действий в карточках */
 
 .secondary-button,
 .ghost-button,
@@ -384,9 +353,9 @@ body {
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
-    border: 1px solid #d1d5db;
-    background-color: #ffffff;
-    color: #374151;
+    border: 1px solid #f0cf9b;
+    background-color: #fff7e7;
+    color: #5a3027;
     transition: background-color 0.15s ease, transform 0.1s ease,
     box-shadow 0.1s ease, border-color 0.15s ease, color 0.15s ease;
     white-space: nowrap;
@@ -396,7 +365,7 @@ body {
 .ghost-button:hover,
 .danger-ghost-button:hover {
     transform: translateY(-0.5px);
-    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.15);
+    box-shadow: 0 3px 8px rgba(107, 46, 35, 0.25);
 }
 
 .secondary-button:active,
@@ -411,11 +380,9 @@ body {
 }
 
 .danger-ghost-button {
-    border-color: #fecaca;
+    border-color: #f4a5a5;
     color: #b91c1c;
 }
-
-/* Страница магазина (детали) */
 
 .detail-header {
     display: flex;
@@ -439,7 +406,7 @@ body {
 .detail-subtitle {
     margin: 0;
     font-size: 13px;
-    color: #6b7280;
+    color: #9b6b52;
 }
 
 .link-button {
@@ -448,7 +415,7 @@ body {
     font-size: 13px;
     font-weight: 500;
     background: none;
-    color: #16a34a;
+    color: #b91c1c;
     cursor: pointer;
     text-decoration: none;
 }
@@ -457,22 +424,36 @@ body {
     text-decoration: underline;
 }
 
-/* Светлая и тёмная темы */
+.tea-filter-row {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tea-filter-label {
+    font-size: 13px;
+    color: #8c4a3b;
+}
+
+.tea-filter-select {
+    min-width: 160px;
+}
 
 body.theme-light {
-    background-color: #f3f4f6;
-    color: #111827;
+    background-color: #f6ecdd;
+    color: #3b1f1f;
 }
 
 body.theme-dark {
-    background-color: #020617;
-    color: #e5e7eb;
+    background-color: #120c0b;
+    color: #fce8c8;
 }
 
 body.theme-dark .card {
-    background-color: #020617;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
-    border: 1px solid #1f2937;
+    background-color: #1b1410;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);
+    border: 1px solid #5b2a1c;
 }
 
 body.theme-dark .subtitle,
@@ -480,47 +461,43 @@ body.theme-dark .shop-address,
 body.theme-dark .empty-state,
 body.theme-dark .label,
 body.theme-dark .tea-description,
-body.theme-dark .detail-subtitle {
-    color: #9ca3af;
+body.theme-dark .detail-subtitle,
+body.theme-dark .tea-filter-label {
+    color: #f3c9a4;
 }
 
 body.theme-dark .input {
-    background-color: #020617;
-    border-color: #374151;
-    color: #e5e7eb;
+    background-color: #231510;
+    border-color: #5b2a1c;
+    color: #fce8c8;
 }
 
 body.theme-dark .input::placeholder {
-    color: #6b7280;
+    color: #b67b5a;
 }
 
 body.theme-dark .shop-item,
 body.theme-dark .tea-item {
-    background-color: #020617;
-    border-color: #1f2937;
+    background-color: #231510;
+    border-color: #5b2a1c;
 }
-
-body.theme-dark .tea-filter-label {
-    color: #9ca3af;
-}
-
 
 body.theme-dark .theme-toggle {
-    background-color: #020617;
-    border-color: #374151;
-    color: #e5e7eb;
+    background-color: #231510;
+    border-color: #a64031;
+    color: #fce8c8;
 }
 
 body.theme-dark .theme-toggle:hover {
-    background-color: #020617;
+    background-color: #2d1811;
 }
 
 body.theme-dark .secondary-button,
 body.theme-dark .ghost-button,
 body.theme-dark .danger-ghost-button {
-    background-color: #020617;
-    border-color: #374151;
-    color: #e5e7eb;
+    background-color: #231510;
+    border-color: #5b2a1c;
+    color: #fce8c8;
 }
 
 body.theme-dark .ghost-button {
@@ -533,14 +510,14 @@ body.theme-dark .danger-ghost-button {
 }
 
 body.theme-dark .danger-button {
-    background: linear-gradient(135deg, #ef4444, #7f1d1d);
+    background: linear-gradient(135deg, #b91c1c, #5b1019);
 }
 
 body.theme-dark .tea-sort {
-    background-color: #111827;
-    color: #e5e7eb;
+    background-color: #4a1b12;
+    color: #fce8c8;
 }
 
 body.theme-dark .link-button {
-    color: #4ade80;
+    color: #f97316;
 }
