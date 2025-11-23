@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import ShopListPage from "./pages/ShopListPage";
-import ShopDetailPage from "./pages/ShopPage";
+import ShopPage from "./pages/ShopPage";
 import type { Shop, TeaItem, TeaSort } from "./types";
 import { teaSortOptions } from "./types";
 
@@ -294,7 +294,7 @@ const App: React.FC = () => {
                         <Route
                             path="/shops/:shopId"
                             element={
-                                <ShopDetailPage
+                                <ShopPage
                                     shops={shops}
                                     teaItems={teaItems}
                                     onCreateTeaItem={handleCreateTeaItem}

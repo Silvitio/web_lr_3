@@ -294,6 +294,22 @@ body {
     gap: 6px;
 }
 
+.tea-filter-row {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tea-filter-label {
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.tea-filter-select {
+    min-width: 160px;
+}
+
 @media (min-width: 640px) {
     .shop-actions,
     .tea-actions {
@@ -483,6 +499,11 @@ body.theme-dark .tea-item {
     background-color: #020617;
     border-color: #1f2937;
 }
+
+body.theme-dark .tea-filter-label {
+    color: #9ca3af;
+}
+
 
 body.theme-dark .theme-toggle {
     background-color: #020617;
