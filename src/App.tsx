@@ -9,17 +9,17 @@ const THEME_STORAGE_KEY = "tea-shops-theme";
 
 type Theme = "light" | "dark";
 
-const readShopsFromStorage = (): Shop[] => {
+const getInitialShops = (): Shop[] => {
     if (typeof window === "undefined") {
         return [];
     }
 
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-        return [];
-    }
-
     try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+            return [];
+        }
+
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed)) {
             return [];
@@ -47,41 +47,53 @@ const readShopsFromStorage = (): Shop[] => {
     }
 };
 
+const getInitialTheme = (): Theme => {
+    if (typeof window === "undefined") {
+        return "light";
+    }
+
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === "light" || stored === "dark") {
+        return stored;
+    }
+
+    if (
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+    ) {
+        return "dark";
+    }
+
+    return "light";
+};
+
 const App: React.FC = () => {
-    const [shops, setShops] = useState<Shop[]>([]);
-    const [theme, setTheme] = useState<Theme>("light");
-
-    useEffect(() => {
-        const initial = readShopsFromStorage();
-        setShops(initial);
-    }, []);
+    const [shops, setShops] = useState<Shop[]>(getInitialShops);
+    const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
     useEffect(() => {
         if (typeof window === "undefined") {
             return;
         }
 
-        const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-        if (storedTheme === "light" || storedTheme === "dark") {
-            setTheme(storedTheme);
+        try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(shops));
+        } catch {
+            //
         }
-    }, []);
-
-    useEffect(() => {
-        if (typeof window === "undefined") {
-            return;
-        }
-
-        window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    }, [theme]);
-
-    useEffect(() => {
-        if (typeof window === "undefined") {
-            return;
-        }
-
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(shops));
     }, [shops]);
+
+    useEffect(() => {
+        if (typeof window === "undefined") {
+            return;
+        }
+
+        try {
+            window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+        } catch {
+            //
+        }
+    }, [theme]);
 
     useEffect(() => {
         if (typeof document === "undefined") {
