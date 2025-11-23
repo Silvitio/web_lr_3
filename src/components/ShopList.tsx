@@ -29,11 +29,10 @@ const ShopList: React.FC<ShopListProps> = ({
                 ) : (
                     <>
                         <ul className="shop-list">
-                            {shops.map((shop, index) => (
+                            {shops.map((shop) => (
                                 <ShopCard
                                     key={shop.id}
                                     shop={shop}
-                                    index={index}
                                     onDelete={onDelete}
                                     onUpdate={onUpdate}
                                 />

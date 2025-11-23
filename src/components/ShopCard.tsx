@@ -3,14 +3,12 @@ import type { Shop } from "../types";
 
 type ShopCardProps = {
     shop: Shop;
-    index: number;
     onDelete: (id: number) => void;
     onUpdate: (id: number, payload: { name: string; address: string }) => void;
 };
 
 const ShopCard: React.FC<ShopCardProps> = ({
                                                shop,
-                                               index,
                                                onDelete,
                                                onUpdate
                                            }) => {
@@ -59,7 +57,6 @@ const ShopCard: React.FC<ShopCardProps> = ({
     return (
         <li className="shop-item">
             <div className="shop-main">
-                <div className="shop-badge">{index + 1}</div>
                 <div className="shop-info">
                     {isEditing ? (
                         <div className="shop-edit-fields">
