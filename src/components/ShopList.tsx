@@ -5,9 +5,16 @@ import ShopCard from "./ShopCard";
 type ShopListProps = {
     shops: Shop[];
     onClear: () => void;
+    onDelete: (id: number) => void;
+    onUpdate: (id: number, payload: { name: string; address: string }) => void;
 };
 
-const ShopList: React.FC<ShopListProps> = ({ shops, onClear }) => {
+const ShopList: React.FC<ShopListProps> = ({
+                                               shops,
+                                               onClear,
+                                               onDelete,
+                                               onUpdate
+                                           }) => {
     const hasShops = shops.length > 0;
 
     return (
@@ -23,7 +30,13 @@ const ShopList: React.FC<ShopListProps> = ({ shops, onClear }) => {
                     <>
                         <ul className="shop-list">
                             {shops.map((shop, index) => (
-                                <ShopCard key={shop.id} shop={shop} index={index} />
+                                <ShopCard
+                                    key={shop.id}
+                                    shop={shop}
+                                    index={index}
+                                    onDelete={onDelete}
+                                    onUpdate={onUpdate}
+                                />
                             ))}
                         </ul>
                         <div className="list-actions">

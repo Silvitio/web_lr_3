@@ -1,18 +1,128 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import type { Shop } from "../types";
 
 type ShopCardProps = {
     shop: Shop;
     index: number;
+    onDelete: (id: number) => void;
+    onUpdate: (id: number, payload: { name: string; address: string }) => void;
 };
 
-const ShopCard: React.FC<ShopCardProps> = ({ shop, index }) => {
+const ShopCard: React.FC<ShopCardProps> = ({
+                                               shop,
+                                               index,
+                                               onDelete,
+                                               onUpdate
+                                           }) => {
+    const [isEditing, setIsEditing] = useState<boolean>(false);
+    const [draftName, setDraftName] = useState<string>(shop.name);
+    const [draftAddress, setDraftAddress] = useState<string>(shop.address);
+    const [error, setError] = useState<string>("");
+
+    useEffect(() => {
+        setDraftName(shop.name);
+        setDraftAddress(shop.address);
+    }, [shop.name, shop.address]);
+
+    const handleEditClick = () => {
+        setIsEditing(true);
+        setDraftName(shop.name);
+        setDraftAddress(shop.address);
+        setError("");
+    };
+
+    const handleCancel = () => {
+        setIsEditing(false);
+        setDraftName(shop.name);
+        setDraftAddress(shop.address);
+        setError("");
+    };
+
+    const handleSave = () => {
+        const trimmedName = draftName.trim();
+        const trimmedAddress = draftAddress.trim();
+
+        if (!trimmedName || !trimmedAddress) {
+            setError("Название и адрес не могут быть пустыми.");
+            return;
+        }
+
+        onUpdate(shop.id, { name: trimmedName, address: trimmedAddress });
+        setIsEditing(false);
+        setError("");
+    };
+
+    const handleDeleteClick = () => {
+        onDelete(shop.id);
+    };
+
     return (
         <li className="shop-item">
-            <div className="shop-badge">{index + 1}</div>
-            <div className="shop-info">
-                <div className="shop-name">{shop.name}</div>
-                <div className="shop-address">{shop.address}</div>
+            <div className="shop-main">
+                <div className="shop-badge">{index + 1}</div>
+                <div className="shop-info">
+                    {isEditing ? (
+                        <div className="shop-edit-fields">
+                            <input
+                                type="text"
+                                className="input"
+                                value={draftName}
+                                onChange={(event) => setDraftName(event.target.value)}
+                                placeholder="Название магазина"
+                            />
+                            <input
+                                type="text"
+                                className="input"
+                                value={draftAddress}
+                                onChange={(event) => setDraftAddress(event.target.value)}
+                                placeholder="Адрес магазина"
+                            />
+                            {error && <p className="error shop-error">{error}</p>}
+                        </div>
+                    ) : (
+                        <>
+                            <div className="shop-name">{shop.name}</div>
+                            <div className="shop-address">{shop.address}</div>
+                        </>
+                    )}
+                </div>
+            </div>
+            <div className="shop-actions">
+                {isEditing ? (
+                    <>
+                        <button
+                            type="button"
+                            className="secondary-button"
+                            onClick={handleSave}
+                        >
+                            Сохранить
+                        </button>
+                        <button
+                            type="button"
+                            className="ghost-button"
+                            onClick={handleCancel}
+                        >
+                            Отмена
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <button
+                            type="button"
+                            className="secondary-button"
+                            onClick={handleEditClick}
+                        >
+                            Редактировать
+                        </button>
+                        <button
+                            type="button"
+                            className="danger-ghost-button"
+                            onClick={handleDeleteClick}
+                        >
+                            Удалить
+                        </button>
+                    </>
+                )}
             </div>
         </li>
     );

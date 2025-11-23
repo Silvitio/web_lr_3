@@ -174,12 +174,19 @@ body {
 
 .shop-item {
     display: flex;
+    justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
     padding: 10px 12px;
     border-radius: 10px;
     border: 1px solid #e5e7eb;
     background-color: #f9fafb;
+}
+
+.shop-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
 }
 
 .shop-badge {
@@ -198,7 +205,7 @@ body {
 .shop-info {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
 }
 
 .shop-name {
@@ -209,6 +216,29 @@ body {
 .shop-address {
     font-size: 13px;
     color: #6b7280;
+}
+
+.shop-edit-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.shop-error {
+    margin-top: 2px;
+}
+
+.shop-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+@media (min-width: 640px) {
+    .shop-actions {
+        flex-direction: column;
+        align-items: flex-end;
+    }
 }
 
 .theme-toggle {
@@ -265,6 +295,47 @@ body {
     box-shadow: none;
 }
 
+/* Кнопки действий в карточке магазина */
+
+.secondary-button,
+.ghost-button,
+.danger-ghost-button {
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid #d1d5db;
+    background-color: #ffffff;
+    color: #374151;
+    transition: background-color 0.15s ease, transform 0.1s ease,
+    box-shadow 0.1s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+.secondary-button:hover,
+.ghost-button:hover,
+.danger-ghost-button:hover {
+    transform: translateY(-0.5px);
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.15);
+}
+
+.secondary-button:active,
+.ghost-button:active,
+.danger-ghost-button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.ghost-button {
+    background-color: transparent;
+}
+
+.danger-ghost-button {
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
 /* Светлая и тёмная темы */
 
 body.theme-light {
@@ -313,4 +384,25 @@ body.theme-dark .theme-toggle {
 
 body.theme-dark .theme-toggle:hover {
     background-color: #020617;
+}
+
+body.theme-dark .secondary-button,
+body.theme-dark .ghost-button,
+body.theme-dark .danger-ghost-button {
+    background-color: #020617;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+body.theme-dark .ghost-button {
+    background-color: transparent;
+}
+
+body.theme-dark .danger-ghost-button {
+    border-color: #b91c1c;
+    color: #fca5a5;
+}
+
+body.theme-dark .danger-button {
+    background: linear-gradient(135deg, #ef4444, #7f1d1d);
 }

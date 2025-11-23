@@ -116,6 +116,29 @@ const App: React.FC = () => {
         setShops([]);
     };
 
+    const handleDeleteShop = (id: number) => {
+        setShops((previousShops) =>
+            previousShops.filter((shop) => shop.id !== id)
+        );
+    };
+
+    const handleUpdateShop = (
+        id: number,
+        payload: { name: string; address: string }
+    ) => {
+        setShops((previousShops) =>
+            previousShops.map((shop) =>
+                shop.id === id
+                    ? {
+                        ...shop,
+                        name: payload.name,
+                        address: payload.address
+                    }
+                    : shop
+            )
+        );
+    };
+
     return (
         <div className="app">
             <div className="container">
@@ -128,7 +151,12 @@ const App: React.FC = () => {
 
                 <main>
                     <ShopForm onCreate={handleCreateShop} />
-                    <ShopList shops={shops} onClear={handleClearShops} />
+                    <ShopList
+                        shops={shops}
+                        onClear={handleClearShops}
+                        onDelete={handleDeleteShop}
+                        onUpdate={handleUpdateShop}
+                    />
                 </main>
             </div>
         </div>
