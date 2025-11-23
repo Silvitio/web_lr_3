@@ -64,7 +64,6 @@ const TeaForm: React.FC<TeaFormProps> = ({ onCreate }) => {
                         className="input"
                         value={name}
                         onChange={(event) => setName(event.target.value)}
-                        placeholder="Например, «Молочный улун»"
                     />
                 </div>
 
@@ -95,7 +94,6 @@ const TeaForm: React.FC<TeaFormProps> = ({ onCreate }) => {
                         className="input textarea"
                         value={description}
                         onChange={(event) => setDescription(event.target.value)}
-                        placeholder="Кратко опишите вкус, аромат и особенности чая."
                     />
                 </div>
 
@@ -109,7 +107,6 @@ const TeaForm: React.FC<TeaFormProps> = ({ onCreate }) => {
                         className="input"
                         value={price}
                         onChange={(event) => setPrice(event.target.value)}
-                        placeholder="Например, 350"
                         min="0"
                         step="1"
                     />

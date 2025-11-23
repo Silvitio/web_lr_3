@@ -23,8 +23,7 @@ const ShopList: React.FC<ShopListProps> = ({
                 <h2 className="section-title">Все магазины</h2>
                 {!hasShops ? (
                     <p className="empty-state">
-                        Пока ни одного магазина не добавлено. Заполните форму
-                        выше, чтобы начать.
+                        Здесь пока ничего нет.
                     </p>
                 ) : (
                     <>

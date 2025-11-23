@@ -45,7 +45,6 @@ const ShopForm: React.FC<ShopFormProps> = ({ onCreate }) => {
                                 className="input"
                                 value={name}
                                 onChange={(event) => setName(event.target.value)}
-                                placeholder="Например, «Чайная лавка на Арбате»"
                             />
                         </div>
 
@@ -59,7 +58,6 @@ const ShopForm: React.FC<ShopFormProps> = ({ onCreate }) => {
                                 className="input"
                                 value={address}
                                 onChange={(event) => setAddress(event.target.value)}
-                                placeholder="Город, улица, дом"
                             />
                         </div>
                     </div>

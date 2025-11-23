@@ -50,8 +50,7 @@ const TeaList: React.FC<TeaListProps> = ({ items, onDelete, onUpdate }) => {
 
             {filteredItems.length === 0 ? (
                 <p className="empty-state">
-                    Под выбранный фильтр пока нет ни одной позиции чая. Измените
-                    сорт или добавьте новую позицию.
+                    Здесь пока ничего нет.
                 </p>
             ) : (
                 <ul className="tea-list">
