@@ -7,33 +7,13 @@ import TeaList from "../components/TeaList";
 type ShopDetailPageProps = {
     shops: Shop[];
     teaItems: TeaItem[];
-    onCreateTeaItem: (
-        shopId: number,
-        payload: {
-            name: string;
-            description: string;
-            sort: TeaSort;
-            price: number;
-        }
-    ) => void;
-    onUpdateTeaItem: (
-        id: number,
-        payload: {
-            name: string;
-            description: string;
-            sort: TeaSort;
-            price: number;
-        }
-    ) => void;
-    onDeleteTeaItem: (id: number) => void;
+    setTeaItems: React.Dispatch<React.SetStateAction<TeaItem[]>>;
 };
 
 const ShopPage: React.FC<ShopDetailPageProps> = ({
                                                            shops,
                                                            teaItems,
-                                                           onCreateTeaItem,
-                                                           onUpdateTeaItem,
-                                                           onDeleteTeaItem
+                                                           setTeaItems
                                                        }) => {
     const params = useParams();
     const navigate = useNavigate();
@@ -60,8 +40,7 @@ const ShopPage: React.FC<ShopDetailPageProps> = ({
                         </button>
                     </div>
                     <p className="empty-state">
-                        Магазин не найден. Возможно, он был удалён или указан неверный
-                        адрес.
+                        Магазин не найден. Возможно, он был удалён или указан неверный адрес.
                     </p>
                 </div>
             </section>
@@ -74,7 +53,16 @@ const ShopPage: React.FC<ShopDetailPageProps> = ({
         sort: TeaSort;
         price: number;
     }) => {
-        onCreateTeaItem(shop.id, payload);
+        const newTeaItem: TeaItem = {
+            id: Date.now(),
+            shopId: shop.id,
+            name: payload.name,
+            description: payload.description,
+            sort: payload.sort,
+            price: payload.price
+        };
+
+        setTeaItems((previousItems) => [...previousItems, newTeaItem]);
     };
 
     const handleUpdateTea = (
@@ -86,11 +74,25 @@ const ShopPage: React.FC<ShopDetailPageProps> = ({
             price: number;
         }
     ) => {
-        onUpdateTeaItem(teaId, payload);
+        setTeaItems((previousItems) =>
+            previousItems.map((item) =>
+                item.id === teaId
+                    ? {
+                        ...item,
+                        name: payload.name,
+                        description: payload.description,
+                        sort: payload.sort,
+                        price: payload.price
+                    }
+                    : item
+            )
+        );
     };
 
     const handleDeleteTea = (teaId: number) => {
-        onDeleteTeaItem(teaId);
+        setTeaItems((previousItems) =>
+            previousItems.filter((item) => item.id !== teaId)
+        );
     };
 
     return (

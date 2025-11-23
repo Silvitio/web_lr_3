@@ -129,7 +129,7 @@ const App: React.FC = () => {
         try {
             window.localStorage.setItem(STORAGE_KEY, JSON.stringify(shops));
         } catch {
-            // ignore
+            //
         }
     }, [shops]);
 
@@ -141,7 +141,7 @@ const App: React.FC = () => {
         try {
             window.localStorage.setItem(TEA_STORAGE_KEY, JSON.stringify(teaItems));
         } catch {
-            // ignore
+            //
         }
     }, [teaItems]);
 
@@ -153,7 +153,7 @@ const App: React.FC = () => {
         try {
             window.localStorage.setItem(THEME_STORAGE_KEY, theme);
         } catch {
-            // ignore
+            //
         }
     }, [theme]);
 
@@ -172,99 +172,9 @@ const App: React.FC = () => {
         }
     }, [theme]);
 
-    const handleCreateShop = (payload: { name: string; address: string }) => {
-        const newShop: Shop = {
-            id: Date.now(),
-            name: payload.name,
-            address: payload.address
-        };
-
-        setShops((previousShops) => [...previousShops, newShop]);
-    };
-
     const handleToggleTheme = () => {
-        setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
-    };
-
-    const handleClearShops = () => {
-        setShops([]);
-        setTeaItems([]);
-    };
-
-    const handleDeleteShop = (id: number) => {
-        setShops((previousShops) =>
-            previousShops.filter((shop) => shop.id !== id)
-        );
-        setTeaItems((previousTeaItems) =>
-            previousTeaItems.filter((item) => item.shopId !== id)
-        );
-    };
-
-    const handleUpdateShop = (
-        id: number,
-        payload: { name: string; address: string }
-    ) => {
-        setShops((previousShops) =>
-            previousShops.map((shop) =>
-                shop.id === id
-                    ? {
-                        ...shop,
-                        name: payload.name,
-                        address: payload.address
-                    }
-                    : shop
-            )
-        );
-    };
-
-    const handleCreateTeaItem = (
-        shopId: number,
-        payload: {
-            name: string;
-            description: string;
-            sort: TeaSort;
-            price: number;
-        }
-    ) => {
-        const newTeaItem: TeaItem = {
-            id: Date.now(),
-            shopId,
-            name: payload.name,
-            description: payload.description,
-            sort: payload.sort,
-            price: payload.price
-        };
-
-        setTeaItems((previousItems) => [...previousItems, newTeaItem]);
-    };
-
-    const handleUpdateTeaItem = (
-        id: number,
-        payload: {
-            name: string;
-            description: string;
-            sort: TeaSort;
-            price: number;
-        }
-    ) => {
-        setTeaItems((previousItems) =>
-            previousItems.map((item) =>
-                item.id === id
-                    ? {
-                        ...item,
-                        name: payload.name,
-                        description: payload.description,
-                        sort: payload.sort,
-                        price: payload.price
-                    }
-                    : item
-            )
-        );
-    };
-
-    const handleDeleteTeaItem = (id: number) => {
-        setTeaItems((previousItems) =>
-            previousItems.filter((item) => item.id !== id)
+        setTheme((currentTheme) =>
+            currentTheme === "light" ? "dark" : "light"
         );
     };
 
@@ -284,10 +194,8 @@ const App: React.FC = () => {
                             element={
                                 <ShopListPage
                                     shops={shops}
-                                    onCreateShop={handleCreateShop}
-                                    onClearShops={handleClearShops}
-                                    onDeleteShop={handleDeleteShop}
-                                    onUpdateShop={handleUpdateShop}
+                                    setShops={setShops}
+                                    setTeaItems={setTeaItems}
                                 />
                             }
                         />
@@ -297,9 +205,7 @@ const App: React.FC = () => {
                                 <ShopPage
                                     shops={shops}
                                     teaItems={teaItems}
-                                    onCreateTeaItem={handleCreateTeaItem}
-                                    onUpdateTeaItem={handleUpdateTeaItem}
-                                    onDeleteTeaItem={handleDeleteTeaItem}
+                                    setTeaItems={setTeaItems}
                                 />
                             }
                         />
