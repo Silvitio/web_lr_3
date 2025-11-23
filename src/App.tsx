@@ -273,7 +273,6 @@ const App: React.FC = () => {
             <div className="container">
                 <Header
                     title="Магазины чая"
-                    subtitle="Добавляйте точки продаж чая и храните их список прямо в браузере."
                     theme={theme}
                     onToggleTheme={handleToggleTheme}
                 />
