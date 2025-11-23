@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import type { TeaItem, TeaSort } from "../types";
 import { teaSortOptions } from "../types";
 
 type TeaCardProps = {
     item: TeaItem;
-    index: number;
     onDelete: (id: number) => void;
     onUpdate: (
         id: number,
@@ -31,24 +30,21 @@ const TeaCard: React.FC<TeaCardProps> = ({
     const [draftPrice, setDraftPrice] = useState<string>(String(item.price));
     const [error, setError] = useState<string>("");
 
-    useEffect(() => {
+    const handleEditClick = () => {
         setDraftName(item.name);
         setDraftDescription(item.description);
         setDraftSort(item.sort);
         setDraftPrice(String(item.price));
-    }, [item.name, item.description, item.sort, item.price]);
-
-    const handleEditClick = () => {
         setIsEditing(true);
         setError("");
     };
 
     const handleCancel = () => {
-        setIsEditing(false);
         setDraftName(item.name);
         setDraftDescription(item.description);
         setDraftSort(item.sort);
         setDraftPrice(String(item.price));
+        setIsEditing(false);
         setError("");
     };
 
@@ -97,7 +93,9 @@ const TeaCard: React.FC<TeaCardProps> = ({
                                 type="text"
                                 className="input"
                                 value={draftName}
-                                onChange={(event) => setDraftName(event.target.value)}
+                                onChange={(event) =>
+                                    setDraftName(event.target.value)
+                                }
                                 placeholder="Название чая"
                             />
                             <select
@@ -116,28 +114,38 @@ const TeaCard: React.FC<TeaCardProps> = ({
                             <textarea
                                 className="input textarea"
                                 value={draftDescription}
-                                onChange={(event) => setDraftDescription(event.target.value)}
+                                onChange={(event) =>
+                                    setDraftDescription(event.target.value)
+                                }
                                 placeholder="Описание чая"
                             />
                             <input
                                 type="number"
                                 className="input"
                                 value={draftPrice}
-                                onChange={(event) => setDraftPrice(event.target.value)}
+                                onChange={(event) =>
+                                    setDraftPrice(event.target.value)
+                                }
                                 min="0"
                                 step="1"
                             />
-                            {error && <p className="error tea-error">{error}</p>}
+                            {error && (
+                                <p className="error tea-error">{error}</p>
+                            )}
                         </div>
                     ) : (
                         <>
                             <div className="tea-name">{item.name}</div>
                             <div className="tea-meta">
                                 <span className="tea-sort">{item.sort}</span>
-                                <span className="tea-price">{formattedPrice}</span>
+                                <span className="tea-price">
+                                    {formattedPrice}
+                                </span>
                             </div>
                             {item.description && (
-                                <div className="tea-description">{item.description}</div>
+                                <div className="tea-description">
+                                    {item.description}
+                                </div>
                             )}
                         </>
                     )}

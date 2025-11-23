@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Shop } from "../types";
 
 type ShopCardProps = {
     shop: Shop;
-    index: number;
     onDelete: (id: number) => void;
     onUpdate: (id: number, payload: { name: string; address: string }) => void;
 };
@@ -20,11 +19,6 @@ const ShopCard: React.FC<ShopCardProps> = ({
     const [draftAddress, setDraftAddress] = useState<string>(shop.address);
     const [error, setError] = useState<string>("");
 
-    useEffect(() => {
-        setDraftName(shop.name);
-        setDraftAddress(shop.address);
-    }, [shop.name, shop.address]);
-
     const handleOpenDetails = () => {
         if (isEditing) {
             return;
@@ -33,16 +27,16 @@ const ShopCard: React.FC<ShopCardProps> = ({
     };
 
     const handleEditClick = () => {
-        setIsEditing(true);
         setDraftName(shop.name);
         setDraftAddress(shop.address);
+        setIsEditing(true);
         setError("");
     };
 
     const handleCancel = () => {
-        setIsEditing(false);
         setDraftName(shop.name);
         setDraftAddress(shop.address);
+        setIsEditing(false);
         setError("");
     };
 
@@ -78,22 +72,30 @@ const ShopCard: React.FC<ShopCardProps> = ({
                                 type="text"
                                 className="input"
                                 value={draftName}
-                                onChange={(event) => setDraftName(event.target.value)}
+                                onChange={(event) =>
+                                    setDraftName(event.target.value)
+                                }
                                 placeholder="Название магазина"
                             />
                             <input
                                 type="text"
                                 className="input"
                                 value={draftAddress}
-                                onChange={(event) => setDraftAddress(event.target.value)}
+                                onChange={(event) =>
+                                    setDraftAddress(event.target.value)
+                                }
                                 placeholder="Адрес магазина"
                             />
-                            {error && <p className="error shop-error">{error}</p>}
+                            {error && (
+                                <p className="error shop-error">{error}</p>
+                            )}
                         </div>
                     ) : (
                         <>
                             <div className="shop-name">{shop.name}</div>
-                            <div className="shop-address">{shop.address}</div>
+                            <div className="shop-address">
+                                {shop.address}
+                            </div>
                         </>
                     )}
                 </div>
