@@ -84,22 +84,10 @@ body {
     gap: 12px;
 }
 
-@media (min-width: 640px) {
-    .form-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 .form-grid-tea {
     display: grid;
     grid-template-columns: 1fr;
     gap: 12px;
-}
-
-@media (min-width: 640px) {
-    .form-grid-tea {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 .field {
@@ -281,14 +269,6 @@ body {
     display: flex;
     flex-direction: column;
     gap: 6px;
-}
-
-@media (min-width: 640px) {
-    .shop-actions,
-    .tea-actions {
-        flex-direction: column;
-        align-items: flex-end;
-    }
 }
 
 .theme-toggle {
