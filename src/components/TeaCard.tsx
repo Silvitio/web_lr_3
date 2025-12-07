@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import type { TeaItem } from "../types";
 
 type TeaCardProps = {
-    teaItem: TeaItem | undefined; // teaItem может быть undefined
+    teaItem: TeaItem | undefined;
     onDelete: (id: number) => void;
 };
 
