@@ -30,6 +30,7 @@ const TeaCard: React.FC<TeaCardProps> = ({
             <div className="tea-main">
                 <div className="tea-info">
                     <div className="tea-name">{teaItem.name}</div>
+                    <div className="tea-description">{teaItem.description}</div>
                     <div className="tea-meta">
                         <span className="tea-sort">{teaItem.sort}</span>
                         <span className="tea-price">{teaItem.price} ₽</span>
