@@ -17,7 +17,7 @@ type TeaListProps = {
     ) => void;
 };
 
-const TeaList: React.FC<TeaListProps> = ({ items, onDelete, onUpdate }) => {
+const TeaList: React.FC<TeaListProps> = ({ items, onDelete }) => {
     const [selectedSort, setSelectedSort] = useState<TeaSort | "all">("all");
 
     const handleSortChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -57,9 +57,8 @@ const TeaList: React.FC<TeaListProps> = ({ items, onDelete, onUpdate }) => {
                     {filteredItems.map((item) => (
                         <TeaCard
                             key={item.id}
-                            item={item}
+                            teaItem={item}
                             onDelete={onDelete}
-                            onUpdate={onUpdate}
                         />
                     ))}
                 </ul>

@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import ShopListPage from "./pages/ShopListPage";
 import ShopPage from "./pages/ShopPage";
 import ShopEditPage from "./pages/ShopEditPage";
+import TeaEditPage from "./pages/TeaEditPage";
 import type { Shop, TeaItem, TeaSort } from "./types";
 import { teaSortOptions } from "./types";
 
@@ -217,6 +218,15 @@ const App: React.FC = () => {
                                     shops={shops}
                                     setShops={setShops}
                                     navigateBack={() => window.history.back()}
+                                />
+                            }
+                        />
+                        <Route
+                            path="/tea/edit/:teaId"
+                            element={
+                                <TeaEditPage
+                                    teaItems={teaItems}
+                                    setTeaItems={setTeaItems}
                                 />
                             }
                         />
