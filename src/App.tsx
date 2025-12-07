@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import ShopListPage from "./pages/ShopListPage";
 import ShopPage from "./pages/ShopPage";
+import ShopEditPage from "./pages/ShopEditPage";
 import type { Shop, TeaItem, TeaSort } from "./types";
 import { teaSortOptions } from "./types";
 
@@ -206,6 +207,16 @@ const App: React.FC = () => {
                                     shops={shops}
                                     teaItems={teaItems}
                                     setTeaItems={setTeaItems}
+                                />
+                            }
+                        />
+                        <Route
+                            path="/shops/edit/:shopId"
+                            element={
+                                <ShopEditPage
+                                    shops={shops}
+                                    setShops={setShops}
+                                    navigateBack={() => window.history.back()}
                                 />
                             }
                         />
