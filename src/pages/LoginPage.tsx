@@ -19,7 +19,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onAuth }) => {
 
         const trimmedLogin = login.trim();
         if (!trimmedLogin || !password) {
-            setError("Enter login (or email) and password.");
+            setError("Enter login and password.");
             return;
         }
 
@@ -54,7 +54,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onAuth }) => {
                     <div className="form-grid">
                         <div className="field">
                             <label htmlFor="login" className="label">
-                                Login or email
+                                Login
                             </label>
                             <input
                                 id="login"

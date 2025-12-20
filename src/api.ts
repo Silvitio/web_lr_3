@@ -1,7 +1,7 @@
 import type { Shop, TeaItem, TeaTypeOption, User } from "./types";
 import { clearAuth, getAccessToken } from "./auth";
 
-const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "";
 
 type RequestOptions = RequestInit & {
     withAuth?: boolean;
