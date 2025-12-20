@@ -6,24 +6,22 @@ type ShopListProps = {
     shops: Shop[];
     onClear: () => void;
     onDelete: (id: number) => void;
-    onUpdate: (id: number, payload: { name: string; address: string }) => void;
 };
 
 const ShopList: React.FC<ShopListProps> = ({
-                                               shops,
-                                               onClear,
-                                               onDelete,
-                                               onUpdate
-                                           }) => {
+    shops,
+    onClear,
+    onDelete
+}) => {
     const hasShops = shops.length > 0;
 
     return (
         <section className="list-section">
             <div className="card">
-                <h2 className="section-title">Все магазины</h2>
+                <h2 className="section-title">Shops</h2>
                 {!hasShops ? (
                     <p className="empty-state">
-                        Здесь пока ничего нет.
+                        No shops yet. Add the first one.
                     </p>
                 ) : (
                     <>
@@ -33,7 +31,6 @@ const ShopList: React.FC<ShopListProps> = ({
                                     key={shop.id}
                                     shop={shop}
                                     onDelete={onDelete}
-                                    onUpdate={onUpdate}
                                 />
                             ))}
                         </ul>
@@ -43,7 +40,7 @@ const ShopList: React.FC<ShopListProps> = ({
                                 className="danger-button"
                                 onClick={onClear}
                             >
-                                Удалить все магазины
+                                Delete all shops
                             </button>
                         </div>
                     </>

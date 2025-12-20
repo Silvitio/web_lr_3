@@ -1,33 +1,26 @@
-export type Shop = {
+export type User = {
     id: number;
-    name: string;
-    address: string;
+    login: string;
+    email: string;
 };
 
-export type TeaSort =
-    | "Шу Пуэр"
-    | "Шен Пуэр"
-    | "Улун"
-    | "Красный"
-    | "Жёлтый"
-    | "Зелёный"
-    | "Белый";
-
-export const teaSortOptions: TeaSort[] = [
-    "Шу Пуэр",
-    "Шен Пуэр",
-    "Улун",
-    "Красный",
-    "Жёлтый",
-    "Зелёный",
-    "Белый"
-];
+export type TeaTypeOption = {
+    value: string;
+    label: string;
+};
 
 export type TeaItem = {
     id: number;
     shopId: number;
     name: string;
-    description: string;
-    sort: TeaSort;
+    description: string | null;
+    teaType: string;
     price: number;
+};
+
+export type Shop = {
+    id: number;
+    name: string;
+    address: string;
+    teas?: TeaItem[];
 };

@@ -1,64 +1,57 @@
-import React, { useState } from "react";
-import type { TeaItem, TeaSort } from "../types";
-import { teaSortOptions } from "../types";
+import React from "react";
+import type { TeaItem, TeaTypeOption } from "../types";
 import TeaCard from "./TeaCard";
 
 type TeaListProps = {
     items: TeaItem[];
+    teaTypes: TeaTypeOption[];
+    selectedType: string | "all";
+    onTypeChange: (value: string | "all") => void;
     onDelete: (id: number) => void;
-    onUpdate: (
-        id: number,
-        payload: {
-            name: string;
-            description: string;
-            sort: TeaSort;
-            price: number;
-        }
-    ) => void;
+    teaTypeLabelMap: Record<string, string>;
 };
 
-const TeaList: React.FC<TeaListProps> = ({ items, onDelete }) => {
-    const [selectedSort, setSelectedSort] = useState<TeaSort | "all">("all");
-
-    const handleSortChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-        const value = event.target.value as TeaSort | "all";
-        setSelectedSort(value);
+const TeaList: React.FC<TeaListProps> = ({
+    items,
+    teaTypes,
+    selectedType,
+    onTypeChange,
+    onDelete,
+    teaTypeLabelMap
+}) => {
+    const handleTypeChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+        const value = event.target.value as string | "all";
+        onTypeChange(value);
     };
-
-    const filteredItems =
-        selectedSort === "all"
-            ? items
-            : items.filter((item) => item.sort === selectedSort);
 
     return (
         <>
             <div className="tea-filter-row">
-                <span className="tea-filter-label">Фильтр по сорту:</span>
+                <span className="tea-filter-label">Filter by type:</span>
                 <select
                     className="input select tea-filter-select"
-                    value={selectedSort}
-                    onChange={handleSortChange}
+                    value={selectedType}
+                    onChange={handleTypeChange}
                 >
-                    <option value="all">Все сорта</option>
-                    {teaSortOptions.map((option) => (
-                        <option key={option} value={option}>
-                            {option}
+                    <option value="all">All types</option>
+                    {teaTypes.map((option) => (
+                        <option key={option.value} value={option.value}>
+                            {option.label}
                         </option>
                     ))}
                 </select>
             </div>
 
-            {filteredItems.length === 0 ? (
-                <p className="empty-state">
-                    Здесь пока ничего нет.
-                </p>
+            {items.length === 0 ? (
+                <p className="empty-state">No tea items found.</p>
             ) : (
                 <ul className="tea-list">
-                    {filteredItems.map((item) => (
+                    {items.map((item) => (
                         <TeaCard
                             key={item.id}
                             teaItem={item}
                             onDelete={onDelete}
+                            teaTypeLabel={teaTypeLabelMap[item.teaType]}
                         />
                     ))}
                 </ul>

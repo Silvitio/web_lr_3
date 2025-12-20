@@ -7,14 +7,14 @@ type HeaderProps = {
 };
 
 const Header: React.FC<HeaderProps> = ({
-                                           title,
-                                           theme,
-                                           onToggleTheme
-                                       }) => {
+    title,
+    theme,
+    onToggleTheme
+}) => {
     const isLight = theme === "light";
     const ariaLabel = isLight
-        ? "Включить тёмную тему"
-        : "Включить светлую тему";
+        ? "Switch to dark theme"
+        : "Switch to light theme";
 
     return (
         <header className="header">

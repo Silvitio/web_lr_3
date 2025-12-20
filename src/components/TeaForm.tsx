@@ -1,22 +1,28 @@
-import React, {type FormEvent, useState } from "react";
-import type { TeaSort } from "../types";
-import { teaSortOptions } from "../types";
+import React, { type FormEvent, useEffect, useState } from "react";
+import type { TeaTypeOption } from "../types";
 
 type TeaFormProps = {
     onCreate: (payload: {
         name: string;
         description: string;
-        sort: TeaSort;
+        teaType: string;
         price: number;
     }) => void;
+    teaTypes: TeaTypeOption[];
 };
 
-const TeaForm: React.FC<TeaFormProps> = ({ onCreate }) => {
+const TeaForm: React.FC<TeaFormProps> = ({ onCreate, teaTypes }) => {
     const [name, setName] = useState<string>("");
     const [description, setDescription] = useState<string>("");
-    const [sort, setSort] = useState<TeaSort>("Шу Пуэр");
+    const [teaType, setTeaType] = useState<string>("");
     const [price, setPrice] = useState<string>("");
     const [error, setError] = useState<string>("");
+
+    useEffect(() => {
+        if (!teaType && teaTypes.length > 0) {
+            setTeaType(teaTypes[0].value);
+        }
+    }, [teaType, teaTypes]);
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -26,37 +32,42 @@ const TeaForm: React.FC<TeaFormProps> = ({ onCreate }) => {
         const numericPrice = Number(price.replace(",", "."));
 
         if (!trimmedName) {
-            setError("Пожалуйста, укажите название чая.");
+            setError("Enter a tea name.");
             return;
         }
 
-        if (!Number.isFinite(numericPrice) || numericPrice <= 0) {
-            setError("Пожалуйста, укажите корректную цену больше нуля.");
+        if (!teaType) {
+            setError("Select a tea type.");
+            return;
+        }
+
+        if (!Number.isFinite(numericPrice) || numericPrice < 0) {
+            setError("Price must be a non-negative number.");
             return;
         }
 
         onCreate({
             name: trimmedName,
             description: trimmedDescription,
-            sort,
+            teaType,
             price: numericPrice
         });
 
         setName("");
         setDescription("");
         setPrice("");
-        setSort("Шу Пуэр");
+        setTeaType(teaTypes[0]?.value ?? "");
         setError("");
     };
 
-    const isSubmitDisabled = !name.trim() || !price.trim();
+    const isSubmitDisabled = !name.trim() || !price.trim() || !teaType;
 
     return (
         <form className="form" onSubmit={handleSubmit}>
             <div className="form-grid-tea">
                 <div className="field">
                     <label htmlFor="tea-name" className="label">
-                        Название
+                        Tea name
                     </label>
                     <input
                         id="tea-name"
@@ -68,18 +79,18 @@ const TeaForm: React.FC<TeaFormProps> = ({ onCreate }) => {
                 </div>
 
                 <div className="field">
-                    <label htmlFor="tea-sort" className="label">
-                        Сорт
+                    <label htmlFor="tea-type" className="label">
+                        Tea type
                     </label>
                     <select
-                        id="tea-sort"
+                        id="tea-type"
                         className="input select"
-                        value={sort}
-                        onChange={(event) => setSort(event.target.value as TeaSort)}
+                        value={teaType}
+                        onChange={(event) => setTeaType(event.target.value)}
                     >
-                        {teaSortOptions.map((option) => (
-                            <option key={option} value={option}>
-                                {option}
+                        {teaTypes.map((option) => (
+                            <option key={option.value} value={option.value}>
+                                {option.label}
                             </option>
                         ))}
                     </select>
@@ -87,7 +98,7 @@ const TeaForm: React.FC<TeaFormProps> = ({ onCreate }) => {
 
                 <div className="field field-full">
                     <label htmlFor="tea-description" className="label">
-                        Описание
+                        Description
                     </label>
                     <textarea
                         id="tea-description"
@@ -99,7 +110,7 @@ const TeaForm: React.FC<TeaFormProps> = ({ onCreate }) => {
 
                 <div className="field">
                     <label htmlFor="tea-price" className="label">
-                        Цена
+                        Price
                     </label>
                     <input
                         id="tea-price"
@@ -121,7 +132,7 @@ const TeaForm: React.FC<TeaFormProps> = ({ onCreate }) => {
                     className="primary-button"
                     disabled={isSubmitDisabled}
                 >
-                    Добавить позицию
+                    Add tea
                 </button>
             </div>
         </form>

@@ -8,9 +8,9 @@ type ShopCardProps = {
 };
 
 const ShopCard: React.FC<ShopCardProps> = ({
-                                               shop,
-                                               onDelete
-                                           }) => {
+    shop,
+    onDelete
+}) => {
     const navigate = useNavigate();
 
     const handleEditClick = () => {
@@ -37,14 +37,14 @@ const ShopCard: React.FC<ShopCardProps> = ({
                     className="secondary-button"
                     onClick={handleEditClick}
                 >
-                    Редактировать
+                    Edit
                 </button>
                 <button
                     type="button"
                     className="danger-ghost-button"
                     onClick={handleDeleteClick}
                 >
-                    Удалить
+                    Delete
                 </button>
             </div>
         </li>

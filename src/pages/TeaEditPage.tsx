@@ -1,54 +1,120 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import type { TeaItem, TeaSort } from "../types";
-import { teaSortOptions } from "../types";
+import { TeaApi } from "../api";
+import type { TeaItem, TeaTypeOption } from "../types";
 
-type TeaEditPageProps = {
-    teaItems: TeaItem[];
-    setTeaItems: React.Dispatch<React.SetStateAction<TeaItem[]>>;
-};
-
-const TeaEditPage: React.FC<TeaEditPageProps> = ({
-                                                     teaItems,
-                                                     setTeaItems
-                                                 }) => {
+const TeaEditPage: React.FC = () => {
     const { teaId } = useParams();
     const navigate = useNavigate();
 
-    // Ищем чай по ID
-    const tea = teaItems.find((item) => item.id === Number(teaId));
+    const [tea, setTea] = useState<TeaItem | null>(null);
+    const [shopId, setShopId] = useState<number | null>(null);
+    const [teaTypes, setTeaTypes] = useState<TeaTypeOption[]>([]);
+    const [name, setName] = useState("");
+    const [description, setDescription] = useState("");
+    const [teaType, setTeaType] = useState("");
+    const [price, setPrice] = useState("");
+    const [error, setError] = useState("");
+    const [isLoading, setIsLoading] = useState(true);
 
-    if (!tea) {
-        return <div>Позиция чая не найдена</div>;
+    useEffect(() => {
+        let isMounted = true;
+
+        const loadTea = async () => {
+            if (!teaId) {
+                setIsLoading(false);
+                return;
+            }
+
+            try {
+                const [teaData, types] = await Promise.all([
+                    TeaApi.getTea(Number(teaId)),
+                    TeaApi.getTeaTypes()
+                ]);
+
+                if (!isMounted) {
+                    return;
+                }
+
+                setTea(teaData);
+                setShopId(teaData.shopId ?? teaData.shop?.id ?? null);
+                setName(teaData.name);
+                setDescription(teaData.description ?? "");
+                setTeaType(teaData.teaType);
+                setPrice(String(teaData.price));
+                setTeaTypes(types);
+            } catch (err) {
+                if (isMounted) {
+                    setError("Failed to load tea details.");
+                }
+            } finally {
+                if (isMounted) {
+                    setIsLoading(false);
+                }
+            }
+        };
+
+        loadTea();
+
+        return () => {
+            isMounted = false;
+        };
+    }, [teaId]);
+
+    if (isLoading) {
+        return <p className="empty-state">Loading...</p>;
     }
 
-    const [name, setName] = useState(tea.name);
-    const [description, setDescription] = useState(tea.description);
-    const [sort, setSort] = useState<TeaSort>(tea.sort);
-    const [price, setPrice] = useState(String(tea.price));
+    if (!tea) {
+        return <div>Tea not found.</div>;
+    }
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        const updatedTea: TeaItem = { ...tea, name, description, sort, price: parseFloat(price) };
+        const trimmedName = name.trim();
+        const trimmedDescription = description.trim();
+        const numericPrice = Number(price.replace(",", "."));
 
-        setTeaItems((prevItems) =>
-            prevItems.map((item) =>
-                item.id === tea.id ? updatedTea : item
-            )
-        );
+        if (!trimmedName) {
+            setError("Enter a tea name.");
+            return;
+        }
 
-        navigate(`/shops/${tea.shopId}`);
+        if (!teaType) {
+            setError("Select a tea type.");
+            return;
+        }
+
+        if (!Number.isFinite(numericPrice) || numericPrice < 0) {
+            setError("Price must be a non-negative number.");
+            return;
+        }
+
+        setError("");
+
+        try {
+            await TeaApi.updateTea(tea.id, {
+                name: trimmedName,
+                description: trimmedDescription || null,
+                teaType,
+                price: numericPrice
+            });
+
+            navigate(shopId ? `/shops/${shopId}` : "/");
+        } catch (err) {
+            setError("Failed to update tea.");
+        }
     };
 
     return (
         <section className="form-section">
             <div className="card">
-                <h2 className="section-title">Редактировать позицию чая</h2>
+                <h2 className="section-title">Edit tea</h2>
                 <form onSubmit={handleSubmit}>
                     <div className="field">
                         <label htmlFor="tea-name" className="label">
-                            Название
+                            Tea name
                         </label>
                         <input
                             id="tea-name"
@@ -56,36 +122,36 @@ const TeaEditPage: React.FC<TeaEditPageProps> = ({
                             className="input"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            placeholder="Название чая"
+                            placeholder="Tea name"
                         />
                     </div>
 
                     <div className="field">
                         <label htmlFor="tea-description" className="label">
-                            Описание
+                            Description
                         </label>
                         <textarea
                             id="tea-description"
                             className="input textarea"
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            placeholder="Описание чая"
+                            placeholder="Description"
                         />
                     </div>
 
                     <div className="field">
-                        <label htmlFor="tea-sort" className="label">
-                            Сорт чая
+                        <label htmlFor="tea-type" className="label">
+                            Tea type
                         </label>
                         <select
-                            id="tea-sort"
+                            id="tea-type"
                             className="input select"
-                            value={sort}
-                            onChange={(e) => setSort(e.target.value as TeaSort)}
+                            value={teaType}
+                            onChange={(e) => setTeaType(e.target.value)}
                         >
-                            {teaSortOptions.map((option) => (
-                                <option key={option} value={option}>
-                                    {option}
+                            {teaTypes.map((option) => (
+                                <option key={option.value} value={option.value}>
+                                    {option.label}
                                 </option>
                             ))}
                         </select>
@@ -93,7 +159,7 @@ const TeaEditPage: React.FC<TeaEditPageProps> = ({
 
                     <div className="field">
                         <label htmlFor="tea-price" className="label">
-                            Цена
+                            Price
                         </label>
                         <input
                             id="tea-price"
@@ -106,16 +172,18 @@ const TeaEditPage: React.FC<TeaEditPageProps> = ({
                         />
                     </div>
 
+                    {error && <p className="error">{error}</p>}
+
                     <div className="actions">
                         <button type="submit" className="primary-button">
-                            Сохранить
+                            Save
                         </button>
                         <button
                             type="button"
                             className="ghost-button"
-                            onClick={() => navigate(`/shops/${tea.shopId}`)}
+                            onClick={() => navigate(shopId ? `/shops/${shopId}` : "/")}
                         >
-                            Отмена
+                            Cancel
                         </button>
                     </div>
                 </form>

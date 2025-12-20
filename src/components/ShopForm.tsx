@@ -1,4 +1,4 @@
-import React, {type FormEvent, useState } from "react";
+import React, { type FormEvent, useState } from "react";
 
 type ShopFormProps = {
     onCreate: (payload: { name: string; address: string }) => void;
@@ -16,7 +16,7 @@ const ShopForm: React.FC<ShopFormProps> = ({ onCreate }) => {
         const trimmedAddress = address.trim();
 
         if (!trimmedName || !trimmedAddress) {
-            setError("Пожалуйста, заполните и «Название», и «Адрес».");
+            setError("Fill in both shop name and address.");
             return;
         }
 
@@ -32,12 +32,12 @@ const ShopForm: React.FC<ShopFormProps> = ({ onCreate }) => {
     return (
         <section className="form-section">
             <div className="card">
-                <h2 className="section-title">Добавить новый магазин</h2>
+                <h2 className="section-title">Add a new shop</h2>
                 <form onSubmit={handleSubmit} className="form">
                     <div className="form-grid">
                         <div className="field">
                             <label htmlFor="shop-name" className="label">
-                                Название
+                                Shop name
                             </label>
                             <input
                                 id="shop-name"
@@ -50,7 +50,7 @@ const ShopForm: React.FC<ShopFormProps> = ({ onCreate }) => {
 
                         <div className="field">
                             <label htmlFor="shop-address" className="label">
-                                Адрес
+                                Address
                             </label>
                             <input
                                 id="shop-address"
@@ -70,7 +70,7 @@ const ShopForm: React.FC<ShopFormProps> = ({ onCreate }) => {
                             className="primary-button"
                             disabled={isAddDisabled}
                         >
-                            Добавить
+                            Add shop
                         </button>
                     </div>
                 </form>

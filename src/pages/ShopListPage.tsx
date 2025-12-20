@@ -1,69 +1,91 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { ShopApi } from "../api";
 import ShopForm from "../components/ShopForm";
 import ShopList from "../components/ShopList";
-import type { Shop, TeaItem } from "../types";
+import type { Shop } from "../types";
 
-type ShopListPageProps = {
-    shops: Shop[];
-    setShops: React.Dispatch<React.SetStateAction<Shop[]>>;
-    setTeaItems: React.Dispatch<React.SetStateAction<TeaItem[]>>;
-};
+const ShopListPage: React.FC = () => {
+    const [shops, setShops] = useState<Shop[]>([]);
+    const [error, setError] = useState("");
+    const [isLoading, setIsLoading] = useState(true);
 
-const ShopListPage: React.FC<ShopListPageProps> = ({
-                                                       shops,
-                                                       setShops,
-                                                       setTeaItems
-                                                   }) => {
-    const handleCreateShop = (payload: { name: string; address: string }) => {
-        const newShop: Shop = {
-            id: Date.now(),
-            name: payload.name,
-            address: payload.address
+    useEffect(() => {
+        let isMounted = true;
+
+        const loadShops = async () => {
+            try {
+                const data = await ShopApi.getShops();
+                if (isMounted) {
+                    setShops(data);
+                }
+            } catch (err) {
+                if (isMounted) {
+                    setError("Failed to load shops.");
+                }
+            } finally {
+                if (isMounted) {
+                    setIsLoading(false);
+                }
+            }
         };
 
-        setShops((previousShops) => [...previousShops, newShop]);
+        loadShops();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
+    const handleCreateShop = async (payload: { name: string; address: string }) => {
+        setError("");
+
+        try {
+            const newShop = await ShopApi.createShop(payload);
+            setShops((previousShops) => [...previousShops, newShop]);
+        } catch (err) {
+            setError("Failed to create shop.");
+        }
     };
 
-    const handleClearShops = () => {
-        setShops([]);
-        setTeaItems([]);
+    const handleClearShops = async () => {
+        setError("");
+
+        try {
+            for (const shop of shops) {
+                await ShopApi.deleteShop(shop.id);
+            }
+            setShops([]);
+        } catch (err) {
+            setError("Failed to clear shops.");
+        }
     };
 
-    const handleDeleteShop = (id: number) => {
-        setShops((previousShops) =>
-            previousShops.filter((shop) => shop.id !== id)
-        );
-        setTeaItems((previousTeaItems) =>
-            previousTeaItems.filter((item) => item.shopId !== id)
-        );
-    };
+    const handleDeleteShop = async (id: number) => {
+        setError("");
 
-    const handleUpdateShop = (
-        id: number,
-        payload: { name: string; address: string }
-    ) => {
-        setShops((previousShops) =>
-            previousShops.map((shop) =>
-                shop.id === id
-                    ? {
-                        ...shop,
-                        name: payload.name,
-                        address: payload.address
-                    }
-                    : shop
-            )
-        );
+        try {
+            await ShopApi.deleteShop(id);
+            setShops((previousShops) =>
+                previousShops.filter((shop) => shop.id !== id)
+            );
+        } catch (err) {
+            setError("Failed to delete shop.");
+        }
     };
 
     return (
         <>
             <ShopForm onCreate={handleCreateShop} />
-            <ShopList
-                shops={shops}
-                onClear={handleClearShops}
-                onDelete={handleDeleteShop}
-                onUpdate={handleUpdateShop}
-            />
+            {error && <p className="error">{error}</p>}
+            {isLoading ? (
+                <p className="empty-state">Loading...</p>
+            ) : (
+                <ShopList
+                    shops={shops}
+                    onClear={handleClearShops}
+                    onDelete={handleDeleteShop}
+                />
+            )}
         </>
     );
 };
