@@ -59,8 +59,12 @@ const apiRequest = async <T>(
     return parseResponse<T>(response);
 };
 
-const normalizeItems = <T>(data: T[] | { items?: T[] }): T[] => {
-    return Array.isArray(data) ? data : data.items ?? [];
+const normalizeItems = <T>(data: T[] | { items?: T[]; data?: T[] }): T[] => {
+    if (Array.isArray(data)) {
+        return data;
+    }
+
+    return data.items ?? data.data ?? [];
 };
 
 export const AuthApi = {
@@ -85,9 +89,13 @@ export const AuthApi = {
     }
 };
 
+const DEFAULT_SHOPS_PAGE_SIZE = 1000;
+
 export const ShopApi = {
-    getShops: async () => {
-        const data = await apiRequest<Shop[] | { items?: Shop[] }>("/shops");
+    getShops: async (page = 1, pageSize = DEFAULT_SHOPS_PAGE_SIZE) => {
+        const data = await apiRequest<Shop[] | { items?: Shop[] }>(
+            `/shops?page=${page}&pageSize=${pageSize}`
+        );
         return normalizeItems(data);
     },
     getShop: async (id: number) => {

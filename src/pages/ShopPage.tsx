@@ -178,7 +178,6 @@ const ShopPage: React.FC = () => {
     const handleTeaTypeChange = async (value: string | "all") => {
         setSelectedType(value);
         setError("");
-
         try {
             await loadFilteredTeas(value);
         } catch (err) {
